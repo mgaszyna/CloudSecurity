@@ -530,54 +530,7 @@ A lightweight PHP application demonstrates:
 
 ---
 
-## 10. Deployment Approach (High-Level)
-This section summarizes how to recreate the environment from scratch.
-1. Create VPC
-- CIDR `10.0.0.0/16`
-- Create 6 subnets across 2 AZs.
-2. Attach Internet Gateway
-- Create IGW and attach to VPC.
-3. Create Route Tables
-- Public RT → IGW
-- Private App RT → NAT Gateway
-- Private DB RT → local only
-4. Create NAT Gateway
-- In a public subnet with an Elastic IP.
-5. Create Security Groups
-- ALB SG, EC2 SG, RDS SG (as described in section 5.1).
-6. Deploy RDS MySQL
-- Use private DB subnet group.
-- Disable public access.
-- Enable encryption.
-7. Store Credentials in Secrets Manager
-- Create secret with JSON credentials.
-- Note the SecretId.
-8. Create IAM Role for EC2
-- Attach SSM & Secrets policy.
-9. Launch EC2 Instances
-- In private app subnets.
-- Attach IAM Instance Profile.
-- Install Apache + PHP + AWS SDK.
-- Deploy index.php.
-10. Create ALB
-- Internet-facing, listening on port 80.
-- Target group with both EC2 instances.
-11. Attach WAF to the ALB
-- Layer 7 protection
-12. Enable Monitoring & Security Services
-- CloudTrail with S3 & validation.
-- GuardDuty.
-- Security Hub.
-- CloudWatch metrics, logs, optional dashboards and alarms.
-13. Test
-- Access ALB DNS name.
-- Verify app responses from both instances.
-- Change color and verify results from database.
-- Check CloudTrail / CloudWatch logs.
-
----
-
-## 11. Limitations and Future Improvements
+## 10. Limitations and Future Improvements
 Current limitations:
 - HTTP-only ALB (no TLS termination configured yet)
 - Manual deployment (no Terraform/CloudFormation yet)
@@ -590,7 +543,7 @@ Possible improvements:
 
 ---
 
-## 12. Summary
+## 11. Summary
 This project presents a complete, realistic example of a secure AWS web application architecture, including:
 - Segmented VPC design,
 - Strong isolation between public, application, and database layers,
